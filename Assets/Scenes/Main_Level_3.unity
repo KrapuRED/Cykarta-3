@@ -1410,6 +1410,10 @@ PrefabInstance:
       propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6052602448189628450, guid: ccf558ee4bbd45b48bdb6307c6101fa3, type: 3}
+      propertyPath: onStartTutorial
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8590171311706725263, guid: ccf558ee4bbd45b48bdb6307c6101fa3, type: 3}
       propertyPath: m_Name
       value: == Panel - Tutorial ==

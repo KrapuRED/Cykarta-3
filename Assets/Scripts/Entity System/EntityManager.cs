@@ -139,8 +139,6 @@ public class EntityManager : MonoBehaviour
 
     public void Resume()
     {
-     if (TransitionManager.Instance.isTrasitioning) return;
-     
      paused = false;
     }
 }
