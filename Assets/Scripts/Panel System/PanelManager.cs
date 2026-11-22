@@ -8,7 +8,8 @@ public enum PanelType
     Building,
     Pause,
     Victory,
-    Defeat
+    Defeat,
+    Tutorial
 }
 
 public class PanelManager : MonoBehaviour

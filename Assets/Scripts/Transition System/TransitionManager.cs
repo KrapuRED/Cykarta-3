@@ -2,16 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 
 public class TransitionManager : MonoBehaviour
 {
     public static TransitionManager Instance { get; private set; }
+    
     [Header("Scene Transition References")]
     [SerializeField] private Transform sceneTransitionContainer;
     [SerializeField] private List<Transition> transitions = new();
+    
+    [Header("Loading References")]
+    [SerializeField] private GameObject loadingScreen;
+    [SerializeField] private GameObject loadingBar;
+    [SerializeField] private Image loadingBarFill;
     
     [Header("Music")]
     [SerializeField, Range(0f, 1f)] private float loweredMusicVolume = 0.2f;
@@ -45,6 +51,7 @@ public class TransitionManager : MonoBehaviour
         string transition = $"Transition - {transitionName}";
         
         StartCoroutine(LoadSceneAsync(sceneName, transition));
+        Debug.Log($"[{name}] Trasition is {isTrasitioning}");
     }
     
     private IEnumerator LoadSceneAsync(string sceneName, string transitionName)
@@ -57,9 +64,14 @@ public class TransitionManager : MonoBehaviour
         FadeMusic(loweredMusicVolume);
         yield return transition.TransitionIn();
         
+        loadingScreen.SetActive(true);
+        loadingBar.SetActive(true);
+        
         do
         {
             //progressBar.value = scene.progress;
+            loadingBarFill.fillAmount = scene.progress;
+            
             yield return null;
         } while (scene.progress < 0.9f);
 
@@ -69,12 +81,16 @@ public class TransitionManager : MonoBehaviour
         
         yield return new WaitUntil(() => scene.isDone);
         
+        loadingScreen.SetActive(false);
+        loadingBar.SetActive(false);
+        
         FadeMusic(1f);
         GameEvents.OnGameStart?.Invoke();
         
         yield return transition.TransitionOut();
         
         isTrasitioning = false;
+        Debug.Log($"[{name}] Trasition is {isTrasitioning}");
     }
 
     public void TransitionToStoryScene(int level, DialogueType dialogueType, string transitionName)

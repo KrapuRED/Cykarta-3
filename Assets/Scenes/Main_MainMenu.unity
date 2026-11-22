@@ -163,8 +163,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e95465142ad3504197866ba9f367ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionHelper
-  sceneName: Main_Credits
+  sceneName: Credit
   transitionName: FadeOut
+  autoTransition: 0
 --- !u!224 &432799496 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 937566966291260531, guid: 76c2b799093d89944914e92dcb8976bf, type: 3}
@@ -576,6 +577,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TransitionHelper
   sceneName: Main_SelectLevel
   transitionName: FadeOut
+  autoTransition: 0
 --- !u!1 &1125030706
 GameObject:
   m_ObjectHideFlags: 0
