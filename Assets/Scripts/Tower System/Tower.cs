@@ -66,24 +66,8 @@ public class Tower : Entity
    private Vector3 GridPosition { get;  set; }
    
    private void Awake()
-   {
+   { 
       InitializerTowerData();
-      
-      TowerScanArea = entitySystemContainer != null
-         ? entitySystemContainer.GetComponentInChildren<TowerScanArea>()
-         : GetComponentInChildren<TowerScanArea>();
-      
-      RecycleProcessingUI = entitySystemContainer != null
-         ? entitySystemContainer.GetComponentInChildren<TowerRecycleProcessingUI>()
-         : GetComponentInChildren<TowerRecycleProcessingUI>();
-      
-      TowerID = TowerManager.Instance.GetTowerID(towerData.towerName);
-      gameObject.name = TowerID;
-
-      if (visualRange != null)
-         SetVisualDetectRange();
-      
-      TowerManager.Instance.RegisterTower(this);
    }
 
    private void OnEnable()
@@ -173,10 +157,30 @@ public class Tower : Entity
    }
 
    #region ======= BUILD TOWER ======
+
+   private void InitializeTowerData()
+   {
+      TowerScanArea = entitySystemContainer != null
+         ? entitySystemContainer.GetComponentInChildren<TowerScanArea>()
+         : GetComponentInChildren<TowerScanArea>();
+      
+      RecycleProcessingUI = entitySystemContainer != null
+         ? entitySystemContainer.GetComponentInChildren<TowerRecycleProcessingUI>()
+         : GetComponentInChildren<TowerRecycleProcessingUI>();
+      
+      TowerID = TowerManager.Instance.GetTowerID(towerData.towerName);
+      gameObject.name = TowerID;
+
+      if (visualRange != null)
+         SetVisualDetectRange();
+      
+      TowerManager.Instance.RegisterTower(this);
+   }
    
    public void InitializeTower()
    {
       IsBeenPlace = true;
+      InitializeTowerData();
       
       MMSoundManagerSoundPlayEvent.Trigger(towerPlaceSound, MMSoundManager.MMSoundManagerTracks.Sfx, transform.position, volume:volumeTowerPlaceSound);
       
@@ -236,11 +240,13 @@ public class Tower : Entity
       GridManager.Instance.ChangeGridMode(GridMode.None);
       GridManager.Instance.BuildingGridMap.ClearTower(GridPosition, resetZone);
       
-      if (IsBeenPlace)
+      if (IsBeenPlace){}
+      {
          CurrencyManager.Instance.ReceiveCurrency(TowerData.towerCost);
+         TowerManager.Instance.UnregisterTower(this);
+      }
       
       ReleaseObject();
-         
       DestroyEntity();
    }
    #endregion

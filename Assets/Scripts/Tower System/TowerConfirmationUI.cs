@@ -38,6 +38,9 @@ public class TowerConfirmationUI : MonoBehaviour
 
     public void ConfirmTower()
     {
+        if (TowerManager.Instance.IsReachTowerLimit())
+            return;
+        
         GridManager.Instance.ChangeGridMode(GridMode.None);
 
         CurrencyManager.Instance.UseCurrency(ownerTower.TowerData.towerCost);

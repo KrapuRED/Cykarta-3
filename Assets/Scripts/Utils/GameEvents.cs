@@ -76,6 +76,7 @@ public static class GameEvents
     public static readonly CustomEvents OnGameStart = new ();
     public static readonly CustomEvents OnGamePause = new ();
     public static readonly CustomEvents OnGameResume = new ();
+    public static readonly CustomEvents<int, int> OnUpdateLimitTower = new ();
     
     // # ================================ GRID SYSTEM ================================ #
     public static readonly CustomEvents<OnGridObjectChangeEventArgs> OnGridObjectChange = new ();

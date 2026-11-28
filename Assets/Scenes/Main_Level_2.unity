@@ -345,6 +345,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b48221fca825c439d2ec8b60b0ee60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToweManager
+  limitTowers: 16
+  totalTowers: 0
   activeTowers: []
 --- !u!1 &31082077
 GameObject:
@@ -1480,6 +1482,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: == Objective ==
       objectReference: {fileID: 0}
+    - target: {fileID: 2869859374837699883, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869859374837699883, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869859374837699883, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869859374837699883, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2995344921911437195, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1558,6 +1576,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2995344921911437195, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817764077175777152, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817764077175777152, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817764077175777152, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817764077175777152, guid: 42bdc20741021ec4fbdd9028dfc1ecf7, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
