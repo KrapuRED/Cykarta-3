@@ -114,6 +114,10 @@ public class Tower : Entity
          SetVisualDetectRange();
          visualRange.gameObject.SetActive(true);
       }
+      else
+      {
+         HandleHideTowerRangeDetection();
+      }
    }
    
    private void HandleHideTowerRangeDetection()
